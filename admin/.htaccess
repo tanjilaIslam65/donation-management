@@ -1,0 +1,6 @@
+RewriteEngine On
+
+# Redirect all requests not for existing files/directories to home.php
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.*)$ home.php?page=$1 [L,QSA]
